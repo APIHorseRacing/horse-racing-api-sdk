@@ -1,5 +1,5 @@
 /**
- * apihorseracing — the official JavaScript client.
+ * apihorseracing: the official JavaScript client.
  *
  * Zero dependencies. Uses the platform's own fetch, which exists in Node 18+ and
  * every current browser: a racing API is not worth a dependency tree.
@@ -9,7 +9,7 @@
  */
 
 const VERSION = "1.0.0";
-const DEFAULT_BASE = "https://api.apihorseracing.com/v1";
+const DEFAULT_BASE = "https://api.apihorseracing.com";
 
 export class ApiError extends Error {
   constructor(message, { status, code, requestId, docUrl } = {}) {
@@ -37,7 +37,8 @@ export class HorseRacingAPI {
   constructor({ apiKey, baseUrl = DEFAULT_BASE, timeout = 30000 } = {}) {
     if (!apiKey) throw new Error("HorseRacingAPI: apiKey is required.");
     this.#key = apiKey;
-    this.#base = baseUrl.replace(/\/+$/, "");
+    // Every path below starts with /v1, so an address that ends in it is taken too.
+    this.#base = baseUrl.replace(/\/+$/, "").replace(/\/v1$/, "");
     this.#timeout = timeout;
   }
 
@@ -51,6 +52,7 @@ export class HorseRacingAPI {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), this.#timeout);
     let res;
+    let body;
 
     try {
       res = await fetch(url, {
@@ -61,14 +63,19 @@ export class HorseRacingAPI {
         },
         signal: ctl.signal,
       });
+      // The clock runs until the whole answer is here.
+      const text = await res.text();
+      try {
+        body = JSON.parse(text);
+      } catch {
+        body = null;
+      }
     } catch (err) {
-      clearTimeout(timer);
       if (err.name === "AbortError") throw new ApiError("Request timed out.");
-      throw new ApiError(err.message);
+      throw new ApiError(`Could not reach the API: ${err.cause?.message || err.message}`);
+    } finally {
+      clearTimeout(timer);
     }
-
-    clearTimeout(timer);
-    const body = await res.json().catch(() => null);
 
     if (!res.ok) {
       const e = (body && body.error) || {};
@@ -78,6 +85,10 @@ export class HorseRacingAPI {
         requestId: e.request_id,
         docUrl: e.doc_url,
       });
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      throw new ApiError("The API returned something that was not JSON.", { status: res.status });
     }
 
     return body;
@@ -93,13 +104,16 @@ export class HorseRacingAPI {
    */
   async *pages(method, params = {}) {
     let cursor;
+    let last;
 
     do {
+      last = cursor;
       const page = await method({ ...params, ...(cursor ? { cursor } : {}) });
       const rows = Array.isArray(page.data) ? page.data : [];
       for (const row of rows) yield row;
       cursor = (page.meta && page.meta.next_cursor) || undefined;
-    } while (cursor);
+      // The same cursor twice would go round for ever.
+    } while (cursor && cursor !== last);
   }
 
   /** Jurisdictions. Every country in the archive with its race count and which fields it publishes. */
@@ -147,7 +161,7 @@ export class HorseRacingAPI {
     return this.#get(`/v1/reports/${encodeURIComponent(raceId)}`, params);
   }
 
-  /** Today\. Every meeting and race today, grouped by course. */
+  /** Today's cards. Every meeting and race today, grouped by course. */
   async racecardsToday(params = {}) {
     return this.#get(`/v1/racecards/today`, params);
   }
@@ -160,6 +174,11 @@ export class HorseRacingAPI {
   /** Meetings by date. One row per course on that day, with going and race count. */
   async meetings(date, params = {}) {
     return this.#get(`/v1/meetings/${encodeURIComponent(date)}`, params);
+  }
+
+  /** Yesterday's results. The main call of a free key. */
+  async resultsYesterday(params = {}) {
+    return this.#get(`/v1/results/yesterday`, params);
   }
 
   /** Latest results. The most recently settled races your plan can read. */
@@ -327,7 +346,7 @@ export class HorseRacingAPI {
     return this.#get(`/v1/jockeys/${encodeURIComponent(jockeyId)}/stats`, params);
   }
 
-  /** Search owners. By name. Owners are identified by name; the source publishes no id. */
+  /** Search owners. By name. Owners are identified by name. */
   async ownersSearch(params = {}) {
     return this.#get(`/v1/owners/search`, params);
   }

@@ -1,33 +1,28 @@
 # PHP client for the Horse Racing API
 
 Results, form, starting prices and price movement across Britain, Ireland and
-beyond, back to 2017. **63 endpoints, zero dependencies.**
+beyond, back to 2017. **64 endpoints, zero dependencies.**
 
 Full API docs: **[https://apihorseracing.com/documentation](https://apihorseracing.com/documentation)**
 
 ## Install
 
 ```sh
-composer require apihorseracing/sdk
+composer require apihorseracing/horse-racing-api-php
 ```
 
-Not published yet? Composer expects `composer.json` at the repository root, so a
-VCS entry pointing here will not find it. Copy the two files in instead — PSR-4
-under `ApiHorseRacing\`, with no dependencies:
-
-```sh
-curl -O https://github.com/APIHorseRacing/horse-racing-api-sdk/raw/main/php/src/Client.php
-curl -O https://github.com/APIHorseRacing/horse-racing-api-sdk/raw/main/php/src/ApiException.php
-```
+That is the same client from [its own repository](https://github.com/APIHorseRacing/horse-racing-api-php).
+Without Composer, copy `src` from here: two files, PSR-4 under `ApiHorseRacing\`, with no dependencies.
 
 PHP 8.1 or newer. Runs on shared hosting: cURL where available, stream wrapper
 where not.
 
 ## Getting a key
 
-Create a free one at **[https://apihorseracing.com](https://apihorseracing.com)** — no card. It reads the same
-production database every paid plan reads, held back to between seven days and
-twenty-four hours old. It does not expire.
+Create a free one at **[apihorseracing.com](https://apihorseracing.com)**, no card required.
+
+A free key reads yesterday, across every country, at 50 calls a day. Prices, today's
+cards and older races come with [the plans](https://apihorseracing.com/pricing).
 
 **Read it from an environment variable.** In browser code a key is visible to
 anyone who looks; proxy through your own server instead.
@@ -68,7 +63,7 @@ try {
 ## The envelope
 
 Every response has `meta` and `data`. `meta.window` is what **your key** can
-read — worth checking at startup rather than discovering through an empty
+read, worth checking at startup rather than discovering through an empty
 result. A date outside it returns `outside_window` with the exact range.
 
 ## Errors
@@ -82,7 +77,7 @@ support needs if you ask about a specific call.
 
 ## Pagination
 
-List endpoints return `meta.next_cursor`. It is **opaque** — not an offset, and
+List endpoints return `meta.next_cursor`. It is **opaque**, not an offset, and
 arithmetic on it will not work. Pass it back as `cursor` on the next call, or
 use the helper shown above.
 
@@ -114,6 +109,7 @@ use the helper shown above.
 | `racecardsToday($params)` | `/v1/racecards/today` |  |
 | `racecardsUpcoming($params)` | `/v1/racecards/upcoming` |  |
 | `meetings($date, $params)` | `/v1/meetings/{date}` |  |
+| `resultsYesterday($params)` | `/v1/results/yesterday` | Free key |
 | `resultsLatest($params)` | `/v1/results/latest` |  |
 | `racecards($date, $params)` | `/v1/racecards/{date}` |  |
 | `meetingsMeeting($meetingId, $params)` | `/v1/meetings/{meeting_id}` |  |
@@ -203,13 +199,11 @@ use the helper shown above.
 
 ## Notes
 
-This client is generated from the API's own endpoint registry — the same source
-the routes, the documentation and the OpenAPI spec come from. A method exists
-here because the endpoint exists.
+This client is generated from the API's own list of endpoints, so a method exists here because
+the endpoint does.
 
-The response payloads are deliberately untyped. Sixty-three endpoints return
-sixty-three shapes, and hand-written types for each would drift from the API
-within a month. Narrow them where you use them, against the documentation.
+The answers are deliberately untyped: each endpoint returns its own shape. Give them
+types where you use them, from the documentation.
 
 ## Licence
 

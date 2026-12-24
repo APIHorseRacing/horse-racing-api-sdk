@@ -22,12 +22,14 @@
   },
   "keywords": [
     "horse racing",
-    "racing",
-    "api",
-    "results",
+    "horse racing api",
+    "racecards",
+    "race results",
     "form",
     "starting prices",
-    "sports data"
+    "sports data",
+    "sdk",
+    "typescript"
   ],
   "homepage": "https://apihorseracing.com",
   "repository": {
@@ -36,7 +38,11 @@
     "directory": "javascript"
   },
   "license": "MIT",
-  "dependencies": {},
+  "author": "Horse Racing API (https://apihorseracing.com)",
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test ../test/*.test.js"
+  },
   "bugs": {
     "url": "https://github.com/APIHorseRacing/horse-racing-api-sdk/issues"
   }

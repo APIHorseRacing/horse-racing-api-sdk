@@ -1,9 +1,9 @@
 /**
  * Type declarations for apihorseracing.
  *
- * The envelope is typed; the payloads are not. Sixty-three endpoints return
- * sixty-three shapes, and hand-typing them would produce definitions that drift
- * from the API within a month. `data` is deliberately `unknown` — narrow it
+ * The envelope is typed; the payloads are not. Every endpoint returns
+ * its own shape, and hand-typing them would produce definitions that drift
+ * from the API within a month. `data` is deliberately `unknown`: narrow it
  * where you use it, against the documentation.
  */
 
@@ -66,12 +66,14 @@ export declare class HorseRacingAPI {
   reportsSearch(params?: Record<string, unknown>): Promise<ApiResponse>;
   /** Race report. Requires Complete or above. */
   reportsRace(raceId: string | number, params?: Record<string, unknown>): Promise<ApiResponse>;
-  /** Today\. */
+  /** Today's cards. */
   racecardsToday(params?: Record<string, unknown>): Promise<ApiResponse>;
   /** Upcoming. */
   racecardsUpcoming(params?: Record<string, unknown>): Promise<ApiResponse>;
   /** Meetings by date. */
   meetings(date: string | number, params?: Record<string, unknown>): Promise<ApiResponse>;
+  /** Yesterday's results. */
+  resultsYesterday(params?: Record<string, unknown>): Promise<ApiResponse>;
   /** Latest results. */
   resultsLatest(params?: Record<string, unknown>): Promise<ApiResponse>;
   /** Card by date. */

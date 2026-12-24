@@ -21,7 +21,7 @@ namespace ApiHorseRacing;
 final class Client
 {
     public const VERSION = '1.0.0';
-    public const DEFAULT_BASE_URL = 'https://api.apihorseracing.com/v1';
+    public const DEFAULT_BASE_URL = 'https://api.apihorseracing.com';
 
     private string $key;
     private string $base;
@@ -39,7 +39,8 @@ final class Client
         }
 
         $this->key = $apiKey;
-        $this->base = rtrim($baseUrl, '/');
+        // Every path below starts with /v1, so an address that ends in it is taken too.
+        $this->base = (string) preg_replace('~/v1$~', '', rtrim($baseUrl, '/'));
         $this->timeout = $timeout;
     }
 
@@ -136,7 +137,7 @@ final class Client
 
     /**
      * The fallback. ignore_errors keeps the body on a 4xx, which is where the
-     * error code lives — without it a refusal arrives as an empty string.
+     * error code lives: without it a refusal arrives as an empty string.
      *
      * @return array{0:int,1:string}
      */
@@ -246,6 +247,12 @@ final class Client
     public function resultsLatest(array $params = []): array
     {
         return $this->get('/v1/results/latest', $params);
+    }
+
+    /** Yesterday's results. The main call of a free key. */
+    public function resultsYesterday(array $params = []): array
+    {
+        return $this->get('/v1/results/yesterday', $params);
     }
 
     /** Card by date. The full card for any date, grouped into meetings. */
@@ -440,7 +447,7 @@ final class Client
         return $this->get('/v1/jockeys/' . rawurlencode((string)$jockeyId) . '/stats', $params);
     }
 
-    /** Search owners. By name. Owners are identified by name; the source publishes no id. */
+    /** Search owners. By name. Owners are identified by name. */
     public function ownersSearch(array $params = []): array
     {
         return $this->get('/v1/owners/search', $params);
