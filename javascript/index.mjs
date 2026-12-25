@@ -8,7 +8,7 @@
  * route that exists. Docs: https://apihorseracing.com/documentation
  */
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const DEFAULT_BASE = "https://api.apihorseracing.com";
 
 export class ApiError extends Error {

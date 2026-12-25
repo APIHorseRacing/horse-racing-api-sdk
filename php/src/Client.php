@@ -20,7 +20,7 @@ namespace ApiHorseRacing;
  */
 final class Client
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
     public const DEFAULT_BASE_URL = 'https://api.apihorseracing.com';
 
     private string $key;

@@ -16,13 +16,14 @@ route that exists. Docs: https://apihorseracing.com/documentation
 """
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any, Callable, Dict, Iterator, Optional
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["HorseRacingAPI", "ApiError"]
 
 DEFAULT_BASE_URL = "https://api.apihorseracing.com"
@@ -106,7 +107,7 @@ class HorseRacingAPI:
                 request_id=err.get("request_id"),
                 doc_url=err.get("doc_url"),
             ) from None
-        except OSError as exc:  # no connection, or one that went quiet part way
+        except (OSError, http.client.HTTPException) as exc:  # no connection, or one that stopped part way
             raise ApiError(f"Could not reach the API: {getattr(exc, 'reason', exc)}") from None
 
         try:

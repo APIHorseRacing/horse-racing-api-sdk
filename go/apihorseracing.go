@@ -25,7 +25,7 @@ import (
 )
 
 // Version of this client, sent as the User-Agent.
-const Version = "1.0.0"
+const Version = "1.0.1"
 
 // DefaultBaseURL is the production API.
 const DefaultBaseURL = "https://api.apihorseracing.com"

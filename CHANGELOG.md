@@ -2,6 +2,11 @@
 
 What changes in the API itself is in its [documentation](https://apihorseracing.com/documentation).
 
+## 1.0.1
+
+- Python: an answer that breaks off part way raises `ApiError`, like any other lost connection. Before, Python's own `IncompleteRead` came through.
+- The JavaScript, PHP and Go clients are the same as in 1.0.0.
+
 ## 1.0.0
 
 - The first release, with the JavaScript client on npm and the Python client on PyPI, both as `apihorseracing`.
