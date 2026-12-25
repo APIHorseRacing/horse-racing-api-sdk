@@ -6,8 +6,8 @@ beyond, back to 2017.
 
 | Language | Directory | Install |
 | --- | --- | --- |
-| JavaScript and TypeScript | [`javascript/`](javascript) | `npm install apihorseracing` |
-| Python | [`python/`](python) | `pip install apihorseracing` |
+| JavaScript and TypeScript | [`javascript/`](javascript) | `git clone https://github.com/APIHorseRacing/horse-racing-api-sdk && npm install ./horse-racing-api-sdk/javascript` |
+| Python | [`python/`](python) | `pip install "apihorseracing @ git+https://github.com/APIHorseRacing/horse-racing-api-sdk#subdirectory=python"` |
 | PHP | [its own repository](https://github.com/APIHorseRacing/horse-racing-api-php) | `composer require apihorseracing/horse-racing-api-php` |
 | Go | [`go/`](go) | `go get github.com/APIHorseRacing/horse-racing-api-sdk/go` |
 
@@ -42,7 +42,7 @@ counts every field against every jurisdiction rather than claiming it.
 ### JavaScript / TypeScript
 
 ```sh
-npm install apihorseracing
+git clone https://github.com/APIHorseRacing/horse-racing-api-sdk && npm install ./horse-racing-api-sdk/javascript
 ```
 
 ```js
@@ -59,7 +59,7 @@ console.log(race.data.report.headline);
 ### Python
 
 ```sh
-pip install apihorseracing
+pip install "apihorseracing @ git+https://github.com/APIHorseRacing/horse-racing-api-sdk#subdirectory=python"
 ```
 
 ```python

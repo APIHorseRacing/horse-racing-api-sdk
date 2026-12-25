@@ -8,7 +8,7 @@ Full API docs: **[https://apihorseracing.com/documentation](https://apihorseraci
 ## Install
 
 ```sh
-pip install apihorseracing
+pip install "apihorseracing @ git+https://github.com/APIHorseRacing/horse-racing-api-sdk#subdirectory=python"
 ```
 
 Python 3.9 or newer. No third-party packages.

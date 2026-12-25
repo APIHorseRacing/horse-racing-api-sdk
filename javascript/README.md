@@ -8,7 +8,7 @@ Full API docs: **[https://apihorseracing.com/documentation](https://apihorseraci
 ## Install
 
 ```sh
-npm install apihorseracing
+git clone https://github.com/APIHorseRacing/horse-racing-api-sdk && npm install ./horse-racing-api-sdk/javascript
 ```
 
 Node 18 or newer, or any current browser. No third-party packages.
